@@ -1,0 +1,19 @@
+# Cloudflare Pages deployment config
+# Deploy via: npx wrangler pages deploy .next/static --project-name boi-compliance-dashboard
+# Or connect this repo directly in Cloudflare Pages dashboard.
+#
+# For full Next.js SSR support on Cloudflare Pages, use @cloudflare/next-on-pages:
+#   npm install --save-dev @cloudflare/next-on-pages
+#   npx @cloudflare/next-on-pages
+#   npx wrangler pages deploy .vercel/output/static
+
+name = "boi-compliance-dashboard"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = ".vercel/output/static"
+
+[build]
+command = "npm install && npx @cloudflare/next-on-pages"
+
+[vars]
+NODE_ENV = "production"
